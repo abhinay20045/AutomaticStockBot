@@ -20,6 +20,8 @@ class App:
 
         self.root.bind("<FocusIn>", lambda event: self.root.config(aria_live="polite"))
 
+        self.root.config(aria_role="application")
+
     def on_click(self):
         user_input = self.entry.get()
         self.label.config(text=f"You entered: {user_input}")
