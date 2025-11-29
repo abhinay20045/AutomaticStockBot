@@ -14,6 +14,10 @@ class App:
         self.entry = tk.Entry(root, aria_label="Input field for user text")
         self.entry.pack(pady=5)
 
+        self.label.bind("<FocusIn>", lambda event: self.label.config(role="heading", aria_level="1"))
+        self.button.bind("<FocusIn>", lambda event: self.button.config(aria_label="Click to perform an action"))
+        self.entry.bind("<FocusIn>", lambda event: self.entry.config(aria_label="Input field for user text"))
+
     def on_click(self):
         user_input = self.entry.get()
         self.label.config(text=f"You entered: {user_input}")
