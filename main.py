@@ -18,6 +18,8 @@ class App:
         self.button.bind("<FocusIn>", lambda event: self.button.config(aria_label="Click to perform an action"))
         self.entry.bind("<FocusIn>", lambda event: self.entry.config(aria_label="Input field for user text"))
 
+        self.root.bind("<FocusIn>", lambda event: self.root.config(aria_live="polite"))
+
     def on_click(self):
         user_input = self.entry.get()
         self.label.config(text=f"You entered: {user_input}")
