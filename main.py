@@ -1,10 +1,9 @@
-import requests
+import nvda
 
 def get_stock_data(symbol):
-    url = f"https://api.nvda.com/v1/stocks/{symbol}/data"
-    response = requests.get(url)
-    if response.status_code == 200:
-        return response.json()
+    data = nvda.get_stock_data(symbol)
+    if data:
+        return data
     else:
         raise Exception("Error fetching stock data")
 
