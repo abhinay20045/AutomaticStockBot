@@ -1,0 +1,24 @@
+import tkinter as tk
+
+class App:
+    def __init__(self, root):
+        self.root = root
+        self.root.title("Accessible App")
+        
+        self.label = tk.Label(root, text="Welcome to the Accessible App", role="heading", aria_level="1")
+        self.label.pack(pady=10)
+
+        self.button = tk.Button(root, text="Click Me", command=self.on_click, aria_label="Click to perform an action")
+        self.button.pack(pady=5)
+
+        self.entry = tk.Entry(root, aria_label="Input field for user text")
+        self.entry.pack(pady=5)
+
+    def on_click(self):
+        user_input = self.entry.get()
+        self.label.config(text=f"You entered: {user_input}")
+
+if __name__ == "__main__":
+    root = tk.Tk()
+    app = App(root)
+    root.mainloop()
